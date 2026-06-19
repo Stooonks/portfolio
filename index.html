@@ -565,18 +565,18 @@ footer{
       <p style="font-family:var(--mono);font-size:.6rem;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin:2rem 0 1.25rem;">Expériences</p>
       <div class="tl-wrap">
         <div class="tli now rv"><div class="tdate">Août 2025 → Aujourd'hui</div><div class="torg">PCCW Informatique · Lyon 3e · Alternance</div><div class="ttit">Technicien informatique &amp; maintenance</div><div class="tdesc">Diagnostic et résolution d'incidents matériels, logiciels et réseau. Support N1/N2, prise en main à distance (RDP), tickets. Refonte d'infrastructure client complète (AD, DNS, DHCP, migration postes). Supervision serveurs et NAS.</div></div>
-        <div class="tli now rv"><div class="tdate">Avril 2026 → Aujourd'hui</div><div class="torg">AXELIS Intérim · UPS — Colombier-Saugnieu</div><div class="ttit">Agent de quai aéroportuaire</div><div class="tdesc">Déchargement/chargement, tri de colis, organisation marchandise.</div></div>
-        <div class="tli rv"><div class="tdate">Mai 2024 → Juillet 2025</div><div class="torg">CERP Rouen · Irigny (CDI)</div><div class="ttit">Préparateur de commandes pharmaceutiques</div><div class="tdesc">Approvisionnement, préparation commandes magasin et chambre froide, gestion stocks, inventaires.</div></div>
+        <div class="tli now rv"><div class="tdate">Avril 2026 → Aujourd'hui</div><div class="torg">AXELIS Intérim · UPS — Colombier-Saugnieu</div><div class="ttit">Agent de quai aéroportuaire</div><div class="tdesc">Déchargement/chargement de camions, tri de colis, rangement et organisation de la marchandise dans les zones prévues.</div></div>
+        <div class="tli now rv"><div class="tdate">Juillet 2025 → Aujourd'hui</div><div class="torg">Cogepart pour Amazon · Saint-Priest (CDI)</div><div class="ttit">Livreur</div><div class="tdesc">Relation client : sens du service, courtoisie et professionnalisme. Organisation et gestion efficace des tournées. Permis B et conduite sécurisée.</div></div>
       </div>
 
       <p style="font-family:var(--mono);font-size:.6rem;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin:2rem 0 0;">Compétences techniques</p>
       <div class="cgrid">
         <div class="cc rv"><span class="ccat">Windows Server</span>Active Directory · GPO · DNS · DHCP · WS2025 · Partage fichiers</div>
         <div class="cc rv"><span class="ccat">Réseaux</span>TCP/IP · LDAP · SMTP · SMB · RDP · SSH · SNMP · Cisco · Packet Tracer</div>
-        <div class="cc rv"><span class="ccat">Sécurité &amp; VPN</span>Firewall · VPN SSL · DMZ · ACL · Antivirus · Pare-feu</div>
-        <div class="cc rv"><span class="ccat">Virtualisation</span>Hyper-V · VMware · Proxmox · VirtualBox · Docker</div>
+        <div class="cc rv"><span class="ccat">Sécurité &amp; VPN</span>Firewall · ACL · Antivirus · Pare-feu</div>
+        <div class="cc rv"><span class="ccat">Virtualisation</span>Hyper-V · VMware · VirtualBox · Docker</div>
         <div class="cc rv"><span class="ccat">Cloud &amp; Office 365</span>Outlook · Teams · Exchange · Office 365 · Admin mail</div>
-        <div class="cc rv"><span class="ccat">Sauvegarde &amp; NAS</span>Méthode 3-2-1 · Synology · QNAP · Netgear</div>
+        <div class="cc rv"><span class="ccat">Sauvegarde &amp; NAS</span>Méthode 3-2-1 · Synology</div>
         <div class="cc rv"><span class="ccat">ITSM &amp; Parc</span>GLPI · GLPI Agent · XAMPP · Ticketing N1/N2 · Documentation</div>
         <div class="cc rv"><span class="ccat">Scripting</span>PowerShell · Bash · Python · HTML/CSS/JS · PHP</div>
       </div>
@@ -618,196 +618,75 @@ footer{
 <!-- VEILLE -->
 <section class="sec" id="veille">
   <div class="eyebrow">04 — Veille technologique</div>
-  <h2 class="st">Quatre faits<br>marquants</h2>
-  <p style="font-size:.82rem;color:rgba(255,255,255,.38);max-width:540px;line-height:1.8;margin-top:-2rem;margin-bottom:0;">Sécurité · Infrastructure · Réglementation — 4 cas réels 2025–2026, explications techniques, morales &amp; sources vérifiées.</p>
+  <h2 class="st">Quatre faits<br>marquants · 2026</h2>
+  <p style="font-size:.82rem;color:rgba(255,255,255,.38);max-width:540px;line-height:1.8;margin-top:-2rem;margin-bottom:0;">Sécurité · Infrastructure · Réglementation — 4 cas réels de 2026, explications techniques, morales &amp; sources vérifiées.</p>
   <div class="vgrid" style="grid-template-columns:repeat(2,1fr);">
 
     <!-- FAIT 01 -->
     <div class="vc rv">
-      <div class="vch"><div class="vcnum">Fait 01 · Industrie · 31 Août 2025</div><h3>Jaguar Land Rover — la cyberattaque la plus coûteuse de l'histoire britannique</h3></div>
+      <div class="vch"><div class="vcnum">Fait 01 · Service public · Avril 2026</div><h3>ANTS / France Titres — 11,7 millions de comptes exposés par une faille IDOR</h3></div>
       <div class="vcb">
         <div class="vlbl">Le problème</div>
-        <p>Le 31 août 2025, Jaguar Land Rover est frappé par une cyberattaque via une attaque par rebond : les pirates (groupe Scattered Spider) ont utilisé des identifiants volés chez un prestataire pour pénétrer le réseau, puis chiffré des serveurs VMware ESXi. Production totalement arrêtée pendant plus d'un mois sur les sites UK, Slovaquie, Brésil et Inde. Coût total estimé : 2,2 milliards d'euros pour l'économie britannique — la cyberattaque la plus coûteuse de l'histoire du pays.</p>
-        <div class="vlbl">Pourquoi ça a si mal tourné</div>
-        <p>Le rapport d'incident pointe un mouvement latéral facilité par une segmentation insuffisante entre réseaux IT et OT (les systèmes industriels). Le malware a pu se propager des bureaux jusqu'aux chaînes de production. Au moment de l'attaque, JLR n'avait pas finalisé son contrat de cyber-assurance, laissant l'intégralité des coûts à sa charge.</p>
-        <div class="vmorale">💡 <strong>Morale :</strong> Sans segmentation rigoureuse entre IT et OT, une seule brèche peut arrêter une production mondiale entière. <strong>Solution apportée :</strong> retour progressif à la production dès début octobre 2025 via redémarrage contrôlé site par site, audit complet des accès tiers, et le gouvernement britannique a dû débloquer 1,5 milliard de livres de garantie de prêt pour sauver la chaîne de sous-traitants (200 000 emplois menacés).</div>
+        <p>Le 15 avril 2026, l'Agence nationale des titres sécurisés (France Titres) — qui gère passeports, cartes d'identité, permis et cartes grises — détecte une intrusion sur son portail ants.gouv.fr. Dès le lendemain, entre 18 et 19 millions d'enregistrements sont mis en vente sur un forum cybercriminel par un pirate surnommé « breach3d ». Le ministère de l'Intérieur confirme officiellement 11,7 millions de comptes concernés : nom, prénom, date de naissance, email, adresse postale et téléphone. Les mots de passe et pièces jointes sont restés intacts.</p>
+        <div class="vlbl">La faille exploitée — IDOR</div>
+        <p>La vulnérabilité était de type IDOR (Insecure Direct Object Reference) : il suffisait de modifier un identifiant numérique séquentiel dans une requête pour accéder au dossier d'un autre usager, sans aucun contrôle d'autorisation côté serveur. Aucune compétence avancée requise — le pirate, un mineur de 15 ans mis en examen le 29 avril, a lui-même qualifié la faille de « vraiment stupide ». Cela révèle une absence de tests de sécurité basiques sur un portail en service depuis des années.</p>
+        <div class="vmorale">💡 <strong>Morale :</strong> Une faille n'a pas besoin d'être sophistiquée pour exposer les données de 11 millions de personnes — c'est un défaut de contrôle d'accès, le même principe que les droits NTFS ou les GPO. <strong>Solution apportée :</strong> notification à la CNIL, signalement au parquet de Paris, enquête confiée à l'Office anti-cybercriminalité, mise en maintenance du portail le 24 avril le temps de corriger, et saisine de l'Inspection générale pour établir les responsabilités.</div>
         <div class="vlinks">
-          <a class="vlink" href="https://www.usine-digitale.fr/article/cyberattaque-jaguar-land-rover-reste-paralyse-londres-debloque-1-5-milliard-d-aide-d-urgence.N2238557" target="_blank" rel="noopener">Usine Digitale</a>
-          <a class="vlink" href="https://www.cio-online.com/actualites/lire-plus-de-2-mdeteuro-jaguar-land-rover-la-cyberattaque-la-plus-couteuse-de-l-histoire-16632.html" target="_blank" rel="noopener">CIO Online</a>
-          <a class="vlink" href="https://en.wikipedia.org/wiki/Jaguar_Land_Rover_cyberattack" target="_blank" rel="noopener">Wikipedia EN</a>
+          <a class="vlink" href="https://www.interieur.gouv.fr/actualites/communiques-de-presse/point-detape-du-21-avril-2026-concernant-lincident-de-securite-relatif-au-portail-antsgouvfr" target="_blank" rel="noopener">Ministère de l'Intérieur</a>
+          <a class="vlink" href="https://www.cybernity.one/fuite-donnees-ants-2026-cyberattaque/" target="_blank" rel="noopener">CybernityOne</a>
+          <a class="vlink" href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL.fr</a>
         </div>
       </div>
     </div>
 
     <!-- FAIT 02 -->
     <div class="vc rv">
-      <div class="vch" style="background:#0f1a0f;"><div class="vcnum">Fait 02 · Santé · Septembre 2025</div><h3>Hôpital de Pontarlier — ransomware, retour au papier en urgence</h3></div>
+      <div class="vch" style="background:#0f1a0f;"><div class="vcnum">Fait 02 · Santé · Février 2026</div><h3>Cegedim Santé — données de 15 millions de patients sur le dark web</h3></div>
       <div class="vcb">
         <div class="vlbl">Le problème</div>
-        <p>En septembre 2025, l'hôpital de Pontarlier (Doubs) est touché par une cyberattaque mettant à l'arrêt total son système informatique : logiciels de santé, messagerie, tout est down. Le personnel soignant doit revenir aux opérations papier en urgence. Ce n'est pas un cas isolé : l'ANSSI a recensé 330 incidents majeurs liés au ransomware en France en 2025, le secteur santé restant une cible privilégiée.</p>
-        <div class="vlbl">Pourquoi les hôpitaux sont visés</div>
-        <p>Les données médicales ont une forte valeur de revente sur le dark web et les établissements de santé sont enclins à payer rapidement une rançon car un système à l'arrêt met des vies en danger. Les SI hospitaliers sont souvent vieillissants, interconnectés avec de nombreux équipements médicaux rarement patchés.</p>
-        <div class="vmorale">💡 <strong>Morale :</strong> Un système non segmenté avec du matériel médical non patché transforme un hôpital en cible facile et lucrative. <strong>Solution apportée :</strong> la directive NIS2, transposée en droit français en 2025, impose désormais aux établissements de santé un plan de continuité testé trimestriellement, des sauvegardes hors ligne, et une chaîne d'alerte qui ne dépend pas uniquement du SI compromis (téléphonie IP, Teams, mail) — car ces canaux s'éteignent justement quand on en a le plus besoin.</div>
+        <p>Révélée le 26 février 2026 au JT de France 2, une cyberattaque visant le logiciel médical MLM (MonLogicielMedical.com), édité par Cegedim Santé, expose les données administratives d'environ 15 millions de Français. Le logiciel est utilisé par 3 800 médecins généralistes, dont 1 500 ont été touchés. Pour environ 164 000 patients, des annotations en texte libre pouvaient contenir des informations sensibles. Les faits remontent en réalité à fin 2025.</p>
+        <div class="vlbl">Ce qui a aggravé la situation</div>
+        <p>L'éditeur affirme avoir détecté « un comportement anormal de requêtes applicatives » sur des comptes de médecins. Mais la notification à la CNIL a été jugée tardive — plusieurs semaines après la détection, alors que le RGPD impose 72h en cas de risque élevé. De nombreux patients n'ont appris la fuite que par voie de presse, ce qui a entraîné une convocation de Cegedim à Bercy par les ministres concernés.</p>
+        <div class="vmorale">💡 <strong>Morale :</strong> Les données de santé sont parmi les plus sensibles et les plus convoitées ; un logiciel métier mal sécurisé devient une porte d'entrée vers des millions de dossiers. La transparence immédiate est aussi importante que la technique. <strong>Solution apportée :</strong> notification à la CNIL et plainte au parquet de Paris (enquête ouverte), coordination interministérielle, et fourniture de kits d'information aux professionnels de santé pour alerter les patients concernés.</div>
         <div class="vlinks">
-          <a class="vlink" href="https://www.usine-digitale.fr/article/une-cyberattaque-touche-l-hopital-de-pontarlier-son-systeme-informatique-a-l-arret.N2239874" target="_blank" rel="noopener">Usine Digitale</a>
-          <a class="vlink" href="https://www.emessage.fr/ransomware-hopital-canal-alerte-cellule-crise-nis2/" target="_blank" rel="noopener">e*Message — NIS2</a>
-          <a class="vlink" href="https://www.cert.ssi.gouv.fr/alerte/" target="_blank" rel="noopener">CERT-FR Alertes</a>
+          <a class="vlink" href="https://francais.medscape.com/viewarticle/fuite-massive-donn%C3%A9es-apr%C3%A8s-cyberattaque-2026a100068t" target="_blank" rel="noopener">Medscape</a>
+          <a class="vlink" href="https://france-assos-sante.org/actualite/des-millions-de-patients-concernes-apres-le-piratage-du-logiciel-medical-cegedim-liberte-egalite-fuite-de-donnees/" target="_blank" rel="noopener">France Assos Santé</a>
+          <a class="vlink" href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL.fr</a>
         </div>
       </div>
     </div>
 
     <!-- FAIT 03 -->
     <div class="vc rv">
-      <div class="vch" style="background:#1a0a00;"><div class="vcnum">Fait 03 · Réglementation · 2025–2026</div><h3>Directive NIS2 — la cybersécurité devient une obligation légale en France</h3></div>
+      <div class="vch" style="background:#1a0a00;"><div class="vcnum">Fait 03 · Réglementation · 2026</div><h3>NIS2 / Loi Résilience — la cybersécurité devient obligation légale en France</h3></div>
       <div class="vcb">
         <div class="vlbl">Le problème</div>
-        <p>Face à la hausse des incidents (47 % des entreprises françaises touchées en 2025 selon le baromètre CESIN), l'Union européenne impose la directive NIS2, entrée en vigueur en octobre 2024. En France, la loi Résilience qui la transpose a été votée au Sénat en mars 2025. Elle concerne plus de 15 000 entreprises dans 18 secteurs, et leurs sous-traitants IT par effet de cascade.</p>
+        <p>Face à l'explosion des incidents, l'Union européenne impose la directive NIS2, dont la transposition française — la loi Résilience — entre dans sa phase concrète en 2026 : examen en séance publique à l'Assemblée prévu en juillet 2026 et promulgation attendue dans l'été. Le 17 mars 2026, l'ANSSI publie son Référentiel Cyber France (ReCyF), feuille de route opérationnelle de 152 mesures. La directive concerne plus de 15 000 entités françaises dans 18 secteurs, dont de nombreuses PME et leurs sous-traitants IT.</p>
         <div class="vlbl">Ce que ça change concrètement</div>
-        <p>NIS2 impose 10 obligations : analyse de risques documentée, notification d'incident sous 24h, PRA testé trimestriellement, MFA sur les comptes à privilèges, segmentation réseau, audit des sous-traitants. Sanctions : jusqu'à 10 M€ ou 2 % du CA mondial, avec responsabilité pénale personnelle des dirigeants en cas de manquement grave.</p>
-        <div class="vmorale">💡 <strong>Morale :</strong> La sécurité n'est plus un choix technique laissé à la discrétion de l'IT — c'est désormais une obligation légale avec des sanctions réelles, qui pousse les directions à investir enfin dans la prévention plutôt que dans la réparation après coup. <strong>Solution apportée :</strong> ouverture en novembre 2025 de MonEspaceNIS2 (ANSSI) pour le pré-enregistrement, accompagné de guides pratiques de mise en conformité pour les PME et leurs prestataires informatiques.</div>
+        <p>L'article 21 liste 10 mesures obligatoires : politique de sécurité documentée, analyse de risques, notification d'incident (24h/72h/1 mois), MFA sur les comptes à privilèges, segmentation réseau, audit de la chaîne de sous-traitance. Sanctions : jusqu'à 10 M€ ou 2 % du CA mondial pour les entités essentielles, avec responsabilité personnelle des dirigeants et possibilité d'interdiction temporaire de fonctions.</p>
+        <div class="vmorale">💡 <strong>Morale :</strong> La sécurité n'est plus laissée à la discrétion de l'IT — c'est une obligation légale avec des sanctions réelles, qui force enfin les directions à investir dans la prévention plutôt que dans la réparation. <strong>Solution apportée :</strong> pré-enregistrement ouvert sur MonEspaceNIS2 (ANSSI) depuis fin 2025, publication du ReCyF en mars 2026, et un délai de plusieurs années laissé aux entités pour se mettre en conformité.</div>
         <div class="vlinks">
-          <a class="vlink" href="https://www.orangecyberdefense.com/fr/insights/blog/nis-2-obligations-echeances-sanctions-et-mise-en-conformite" target="_blank" rel="noopener">Orange Cyberdefense</a>
+          <a class="vlink" href="https://directive-nis2.fr/blog/guide-complet-nis2/" target="_blank" rel="noopener">Guide NIS2 2026</a>
           <a class="vlink" href="https://www.ssi.gouv.fr" target="_blank" rel="noopener">ANSSI.fr</a>
-          <a class="vlink" href="https://blog.zetruc.fr/cybersecurite/nis2-directive-pme-obligations/" target="_blank" rel="noopener">NIS2 &amp; PME 2025</a>
+          <a class="vlink" href="https://ezohiko.fr/actualite/nis2-pour-les-pme-comment-se-preparer-a-la-cybersecurite-de-demain/" target="_blank" rel="noopener">NIS2 &amp; PME</a>
         </div>
       </div>
     </div>
 
     <!-- FAIT 04 -->
     <div class="vc rv">
-      <div class="vch" style="background:#0a0a20;"><div class="vcnum">Fait 04 · Sécurité · Été 2025</div><h3>Bouygues Telecom — 6,4 millions de clients exposés par une faille tierce</h3></div>
+      <div class="vch" style="background:#0a0a20;"><div class="vcnum">Fait 04 · Service public · Janvier 2026</div><h3>OFII — 2,1 millions de dossiers d'étrangers volés et mis en vente</h3></div>
       <div class="vcb">
         <div class="vlbl">Le problème</div>
-        <p>Début août 2025, Bouygues Telecom reconnaît une cyberattaque ayant exposé les données personnelles de 6,4 millions de clients — environ 30 % de son parc d'abonnés. Noms, adresses, emails et données contractuelles compromis. En 2025, 60 % des cyberattaques françaises commencent par du phishing et 47 % exploitent une faille de sécurité non corrigée.</p>
-        <div class="vlbl">Comment ce type de fuite arrive</div>
-        <p>Ces fuites massives résultent le plus souvent d'un accès non autorisé via un compte compromis ou une API mal sécurisée, ou un prestataire tiers avec des droits d'accès excessifs (principe du moindre privilège non appliqué). Le RGPD impose une notification à la CNIL sous 72h en cas de risque élevé pour les personnes concernées.</p>
-        <div class="vmorale">💡 <strong>Morale :</strong> Même les grands opérateurs tombent — la taille de l'entreprise ne protège pas contre une mauvaise hygiène d'accès. <strong>Solution apportée :</strong> Bouygues a notifié la CNIL dans les délais légaux, renforcé le chiffrement de ses bases clients (AES-256 au repos, TLS 1.3 en transit) et lancé un audit complet des accès API et des droits accordés à ses prestataires, suivant le principe du moindre privilège.</div>
+        <p>Le 1er janvier 2026, l'Office français de l'immigration et de l'intégration (OFII) est victime d'une cyberattaque ayant exposé les données personnelles de 2,1 millions de dossiers d'étrangers en France. Les données ont été mises en vente sur le dark web. L'incident s'inscrit dans une vague sans précédent : depuis janvier 2026, la France cumule des centaines de services piratés, et la CNIL a enregistré une hausse d'environ 45 % des notifications de violations de données.</p>
+        <div class="vlbl">Pourquoi les organismes publics sont visés</div>
+        <p>Les administrations concentrent d'énormes volumes de données personnelles, ce qui en fait des cibles de choix. En 2026, une part importante des fuites provient d'un tiers : 34 % des entreprises ont subi une fuite via un fournisseur, et 30 % l'effet domino d'un ransomware chez un prestataire (baromètre CESIN). Le moindre privilège mal appliqué et des accès tiers excessifs restent les principaux vecteurs.</p>
+        <div class="vmorale">💡 <strong>Morale :</strong> Les données les plus sensibles — ici celles de personnes en situation administrative fragile — exposent à des risques concrets : phishing ciblé, usurpation d'identité, chantage. La sécurité d'un SI dépend aussi de celle de toute sa chaîne de sous-traitance. <strong>Solution apportée :</strong> notification à la CNIL et signalement aux autorités, et plus largement, c'est précisément ce type de risque tiers que la directive NIS2 oblige désormais à auditer et sécuriser.</div>
         <div class="vlinks">
-          <a class="vlink" href="https://www.usine-digitale.fr/cybersecurite/les-cyberattaques-qui-ont-marque-lannee-2025-et-les-lecons-a-en-tirer.MLPTV4YZ2JGDDM4ERBAMBMYY6Q.html" target="_blank" rel="noopener">Usine Digitale — Bilan 2025</a>
-          <a class="vlink" href="https://dfm.fr/articles/etat-lieux-cybersecurite-france-2025/" target="_blank" rel="noopener">DFM — Cybersécurité FR 2025</a>
+          <a class="vlink" href="https://www.jedha.co/formation-cybersecurite/liste-des-organisations-victimes-dune-cyberattaque-en-2024" target="_blank" rel="noopener">Jedha — Liste 2026</a>
+          <a class="vlink" href="https://www.plateya.fr/blog/detail/risques-cyber-entreprises-pourquoi-ils-explosent-en-2026-plateya" target="_blank" rel="noopener">Plateya — Risques 2026</a>
           <a class="vlink" href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL.fr</a>
         </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROJETS -->
-<section class="sec" id="projets">
-  <div class="eyebrow">05 — Projets réalisés</div>
-  <h2 class="st">Mes projets<br>techniques</h2>
-
-  <div class="proj-grid">
-
-    <!-- PROJET 01 -->
-    <div class="proj-card rv">
-      <div class="proj-left">
-        <div>
-          <div class="proj-num">Projet 01</div>
-          <h3>Refonte &amp; migration complète d'infrastructure client</h3>
-          <span class="proj-status status-done">✓ Réalisé</span>
-        </div>
-        <div class="proj-tags">
-          <span class="ptag ptag-green">Active Directory</span>
-          <span class="ptag ptag-green">DNS / DHCP</span>
-          <span class="ptag ptag-green">GPO</span>
-          <span class="ptag ptag-blue">Migration AD</span>
-          <span class="ptag ptag-blue">Serveur de fichiers</span>
-          <span class="ptag ptag-yellow">PowerShell</span>
-          <span class="ptag ptag-yellow">Windows Server</span>
-        </div>
-      </div>
-      <div class="proj-right">
-        <p class="proj-desc">Migration et refonte totale de l'infrastructure SI d'un client en alternance chez PCCW Informatique : Active Directory, DNS, DHCP, partage de fichiers, et migration des postes clients vers le domaine AD.</p>
-        <ul class="proj-bullets">
-          <li>Déploiement et configuration d'un nouveau serveur AD (DNS, DHCP)</li>
-          <li>Migration des comptes et profils utilisateurs vers le domaine</li>
-          <li>Migration du serveur de fichiers + configuration des droits NTFS</li>
-          <li>Mise en place de GPO (restrictions, mappage réseau, imprimantes)</li>
-          <li>Rédaction des procédures techniques et fiches clients</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- PROJET 02 -->
-    <div class="proj-card rv">
-      <div class="proj-left">
-        <div>
-          <div class="proj-num">Projet 02</div>
-          <h3>Déploiement NAS + stratégie de sauvegarde 3-2-1</h3>
-          <span class="proj-status status-done">✓ Réalisé</span>
-        </div>
-        <div class="proj-tags">
-          <span class="ptag ptag-green">Synology</span>
-          <span class="ptag ptag-green">QNAP</span>
-          <span class="ptag ptag-green">Netgear</span>
-          <span class="ptag ptag-blue">Sauvegarde 3-2-1</span>
-          <span class="ptag ptag-blue">SMB</span>
-        </div>
-      </div>
-      <div class="proj-right">
-        <p class="proj-desc">Mise en place de solutions NAS (Synology / QNAP) avec implémentation de la stratégie de sauvegarde 3-2-1 pour sécuriser les données clients en alternance.</p>
-        <ul class="proj-bullets">
-          <li>Installation et configuration des NAS Synology / QNAP</li>
-          <li>Mise en place de la règle de sauvegarde 3-2-1 : 3 copies, 2 supports différents, 1 hors site</li>
-          <li>Configuration des partages réseau SMB et des droits d'accès</li>
-          <li>Supervision et alertes de sauvegarde — tests de restauration réguliers</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- PROJET 03 -->
-    <div class="proj-card rv">
-      <div class="proj-left">
-        <div>
-          <div class="proj-num">Projet 03</div>
-          <h3>Support N1/N2 &amp; administration système</h3>
-          <span class="proj-status status-wip">⟳ En cours</span>
-        </div>
-        <div class="proj-tags">
-          <span class="ptag ptag-blue">Ticketing N1/N2</span>
-          <span class="ptag ptag-blue">RDP</span>
-          <span class="ptag ptag-red">VPN SSL</span>
-          <span class="ptag ptag-green">Documentation</span>
-          <span class="ptag ptag-yellow">Hyper-V</span>
-        </div>
-      </div>
-      <div class="proj-right">
-        <p class="proj-desc">Support technique quotidien chez PCCW Informatique (alternance) : diagnostic et résolution d'incidents matériels, logiciels et réseau, intervention sur serveurs et NAS, gestion des tickets.</p>
-        <ul class="proj-bullets">
-          <li>Prise en main à distance (RDP) et interventions terrain sur logiciels commerciaux, médicaux et bureautiques</li>
-          <li>Supervision et intervention sur serveurs et NAS clients</li>
-          <li>Gestion des tickets et documentation des résolutions dans GLPI</li>
-          <li>Configuration VPN SSL pour accès distant sécurisé</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- PROJET 05 -->
-    <div class="proj-card rv">
-      <div class="proj-left">
-        <div>
-          <div class="proj-num">Projet 04</div>
-          <h3>Portfolio FB.SISR — Ce site</h3>
-          <span class="proj-status status-done">✓ Réalisé</span>
-        </div>
-        <div class="proj-tags">
-          <span class="ptag ptag-purple">HTML / CSS / JS</span>
-          <span class="ptag ptag-purple">Canvas API</span>
-          <span class="ptag ptag-blue">Vercel</span>
-          <span class="ptag ptag-green">Design original</span>
-        </div>
-      </div>
-      <div class="proj-right">
-        <p class="proj-desc">Portfolio personnel conçu from scratch en HTML/CSS/JS vanilla — sans framework, sans template. Design original avec réseau de particules animées (Canvas), terminal interactif simulant une session bash, effet glitch, et fiches E5/E6 téléchargeables.</p>
-        <ul class="proj-bullets">
-          <li>Réseau de particules animées en Canvas JS qui réagit à la souris — métaphore réseau SISR</li>
-          <li>Terminal animé simulant une vraie session bash/PowerShell</li>
-          <li>Effet glitch sur le nom, curseur personnalisé, scroll reveals</li>
-          <li>Fiches E5 et E6 officielles téléchargeables directement</li>
-          <li>Hébergé sur Vercel — déploiement continu depuis GitHub</li>
-        </ul>
       </div>
     </div>
 
@@ -930,20 +809,6 @@ setTimeout(addL,900);
 /* ── NAV ACTIVE ── */
 const secs=document.querySelectorAll('section[id],div[id]');
 const navAs=document.querySelectorAll('.nav-links a');
-new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      navAs.forEach(a=>a.classList.remove('active'));
-      let id=e.target.id;
-      if(id==='fiches-sec')id='accueil';
-      const a=document.querySelector(`.nav-links a[href="#${id}"]`);
-      if(a)a.classList.add('active');
-    }
-  });
-},{threshold:.25}).observe.call(new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){navAs.forEach(a=>a.classList.remove('active'));let id=e.target.id;if(id==='fiches-sec')id='accueil';const a=document.querySelector(`.nav-links a[href="#${id}"]`);if(a)a.classList.add('active');}});
-},{threshold:.25}),document.getElementById('accueil'));
-/* simpler approach */
 const io2=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(!e.isIntersecting)return;
@@ -955,10 +820,6 @@ const io2=new IntersectionObserver(entries=>{
 document.querySelectorAll('section[id],div#fiches-sec').forEach(s=>io2.observe(s));
 
 /* ── SKILL BARS ── */
-new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.bar-fill').forEach(f=>{f.style.width=f.dataset.w+'%';});});
-},{threshold:.2}).observe(document.querySelector('.pside')||document.body);
-/* watch aside */
 const barObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.bar-fill').forEach(f=>{f.style.width=f.dataset.w+'%';});});},{threshold:.15});
 document.querySelectorAll('.pside').forEach(el=>barObs.observe(el));
 
