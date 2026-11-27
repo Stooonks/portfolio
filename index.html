@@ -241,12 +241,12 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
       </div>
       <div class="topo rv d2" aria-label="Topologie animée de mon lab RedOne.local">
         <canvas id="topo"></canvas>
-        <div class="topo-cap"><span><b>RedOne.local</b> · lab Proxmox</span><span id="pkt">trafic : 0</span></div>
+        <div class="topo-cap"><span><b>RedOne</b> · Proxmox + routeur Cisco</span><span id="pkt">trafic : 0</span></div>
       </div>
     </div>
     <div class="proof">
       <div><b>2</b><span>infrastructures complètes montées et documentées</span></div>
-      <div><b>7 VM</b><span>dans mon lab Proxmox VE 9</span></div>
+      <div><b>10 VM</b><span>dans mon lab Proxmox VE 9, plus un routeur Cisco</span></div>
       <div><b>N1 / N2</b><span>support client en entreprise depuis 08/2025</span></div>
       <div><b>3 j / sem.</b><span>sur le terrain, en alternance</span></div>
     </div>
@@ -561,10 +561,21 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function readColors(){var cs=getComputedStyle(root);["ink","muted","line","accent","cable","ok","surface","bg"].forEach(function(k){C[k]=cs.getPropertyValue("--"+k).trim()})}
   readColors();
-  var N=[{id:"wan",l:"WAN",x:.5,y:.15},{id:"pf",l:"pfSense",x:.5,y:.3,core:1},{id:"pve",l:"Proxmox VE",x:.5,y:.52,core:1},
-    {id:"ad",l:"SRV-AD",x:.17,y:.4},{id:"ad2",l:"SRV-AD2",x:.17,y:.66},{id:"nas",l:"TrueNAS",x:.83,y:.4},{id:"deb",l:"Grafana",x:.83,y:.66},
-    {id:"p1",l:"Poste-1",x:.33,y:.84},{id:"p2",l:"Poste-2",x:.67,y:.84}];
-  var E=[["wan","pf"],["pf","pve"],["pve","ad"],["pve","ad2"],["ad","ad2","rep"],["pve","nas"],["pve","deb"],["pve","p1"],["pve","p2"],["p1","ad"],["p2","ad"],["deb","ad"],["deb","nas"]];
+  /* Topologie réelle : Internet → pfSense → réseau de la salle (Proxmox, routeur Cisco → Visiteurs) et VLAN 200 (serveurs et postes) */
+  var N=[{id:"inet",l:"Internet",x:.5,y:.12},{id:"pf",l:"pfSense",x:.5,y:.24,core:1},
+    {id:"salle",l:"LAN salle",x:.22,y:.38,core:1},{id:"pve",l:"Proxmox",x:.11,y:.54},{id:"rtr",l:"R-REDONE",x:.27,y:.6},{id:"vis",l:"Visiteurs",x:.27,y:.78},
+    {id:"v200",l:"VLAN 200",x:.67,y:.38,core:1},
+    {id:"ad",l:"SRV-AD",x:.5,y:.52},{id:"zbx",l:"Zabbix",x:.84,y:.52},
+    {id:"ad2",l:"SRV-AD2",x:.5,y:.62},{id:"waz",l:"Wazuh",x:.84,y:.62},
+    {id:"glpi",l:"GLPI",x:.5,y:.72},{id:"gra",l:"Grafana",x:.84,y:.72},
+    {id:"vee",l:"Veeam",x:.5,y:.82},{id:"nas",l:"TrueNAS",x:.84,y:.82},
+    {id:"p1",l:"Poste-1",x:.5,y:.92},{id:"p2",l:"Poste-2",x:.84,y:.92}];
+  var E=[["inet","pf"],["pf","salle"],["pf","v200"],["salle","pve"],["salle","rtr"],["rtr","vis"],["v200","vb"]];N.push({id:"vb",x:.67,y:.45,hide:1});
+  /* VLAN 200 : deux bus verticaux (comme un switch), chaque machine branchée sur le bus */
+  [[.415,["ad","ad2","glpi","vee","p1"]],[.74,["zbx","waz","gra","nas","p2"]]].forEach(function(col,c){
+    var prev="b"+c;N.push({id:prev,x:col[0],y:.45,hide:1});E.push(["vb",prev]);
+    col[1].forEach(function(id,k){var j=prev.slice(0,2)+"j"+k;N.push({id:j,x:col[0],y:N.filter(function(n){return n.id===id})[0].y,hide:1});E.push([prev,j]);E.push([j,id]);prev=j})});
+  E.push(["ad","ad2","rep"],["vee","nas","rep"]);
   var by={};N.forEach(function(n){by[n.id]=n});
   var pk=[],count=0,hover=null,el=document.getElementById("pkt");
   function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
@@ -577,12 +588,12 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
     ctx.setLineDash([]);
     pk.forEach(function(p){var a=P(p.a),b=P(p.b);ctx.fillStyle=C[p.c];ctx.beginPath();ctx.arc(a[0]+(b[0]-a[0])*p.t,a[1]+(b[1]-a[1])*p.t,3,0,7);ctx.fill()});
     var fs=Math.max(10,Math.min(13,W/32));ctx.font="500 "+fs+"px 'IBM Plex Mono', monospace";ctx.textAlign="center";ctx.textBaseline="middle";
-    N.forEach(function(n){var p=P(n),w=ctx.measureText(n.l).width+(n.core?22:16),h=fs+(n.core?14:10),hl=hover===n;
+    N.forEach(function(n){if(n.hide)return;var p=P(n),w=ctx.measureText(n.l).width+(n.core?22:16),h=fs+(n.core?14:10),hl=hover===n;
       ctx.fillStyle=n.core?C.ink:C.surface;ctx.strokeStyle=hl?C.cable:(n.core?C.ink:C.line);ctx.lineWidth=hl?2:1.5;rr(p[0]-w/2,p[1]-h/2,w,h,6);ctx.fill();ctx.stroke();
       ctx.fillStyle=n.core?C.bg:(hl?C.cable:C.ink);ctx.fillText(n.l,p[0],p[1]+1)});
   }
   function tick(){if(Math.random()<.08&&pk.length<24)spawn();pk=pk.filter(function(p){p.t+=p.sp;if(p.t>=1){count++;if(count%4===0)el.textContent="trafic : "+count+" paquets";return false}return true});draw();requestAnimationFrame(tick)}
-  cv.addEventListener("mousemove",function(ev){var r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)/W,y=(ev.clientY-r.top-8)/H;hover=null;N.forEach(function(n){if(Math.abs(n.x-x)<.09&&Math.abs(n.y-y)<.05)hover=n});cv.style.cursor=hover?"pointer":"default";if(reduce)draw()});
+  cv.addEventListener("mousemove",function(ev){var r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)/W,y=(ev.clientY-r.top-8)/H;hover=null;N.forEach(function(n){if(!n.hide&&Math.abs(n.x-x)<.09&&Math.abs(n.y-y)<.05)hover=n});cv.style.cursor=hover?"pointer":"default";if(reduce)draw()});
   cv.addEventListener("mouseleave",function(){hover=null;if(reduce)draw()});
   cv.addEventListener("click",function(){if(!hover)return;E.forEach(function(e){if(e[0]===hover.id||e[1]===hover.id)pk.push({a:hover,b:by[e[0]===hover.id?e[1]:e[0]],t:0,sp:.02,c:"cable"})})});
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){readColors();draw()});
