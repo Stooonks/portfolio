@@ -169,7 +169,7 @@ details.more summary{cursor:pointer;font-size:.86rem;color:var(--accent);font-we
 details.more p{margin-top:.5rem}
 
 /* docs */
-.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .doc{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem;transition:border-color .15s,transform .15s;min-width:0}
 .doc:hover{border-color:var(--accent);transform:translateY(-2px)}
 .doc .ext{font-family:var(--f-mono);font-size:.7rem;font-weight:600;align-self:flex-start;padding:.15rem .45rem;border-radius:4px;background:var(--ink);color:var(--bg)}
@@ -326,7 +326,7 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
             <div class="blk"><h4>Stack</h4><div class="stack"><span>Proxmox VE</span><span>Windows Server 2022</span><span>AD DS</span><span>DNS</span><span>pfSense</span><span>TrueNAS</span><span>Debian</span><span>Grafana</span><span>Prometheus</span><span>Loki</span></div></div>
             <p class="next"><b>Prochaines étapes :</b> configurer l'étendue DHCP sur le DC, créer les GPO et groupes de sécurité, installer l'agent QEMU sur les VM restantes.</p>
             <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C4</b> Projet</span><span><b>C5</b> Service</span></div></div>
-            <div class="case-links"><a class="btn sm primary" href="https://github.com/Stooonks/docap" target="_blank" rel="noopener">Lire la documentation ↗</a></div>
+            <div class="case-links"><a class="btn sm primary" href="documents/E6_Fiche_RedOne_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener">Fiche E6 ↓</a><a class="btn sm" href="https://github.com/Stooonks/BTS_SIO_SISR_AP1_AP2" target="_blank" rel="noopener">Dossier AP1 et AP2 ↗</a><a class="btn sm" href="https://github.com/Stooonks/docap" target="_blank" rel="noopener">Lire la documentation ↗</a></div>
           </div>
         </div>
       </article>
@@ -366,7 +366,6 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
             </ul>
           </div>
           <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C4</b> Projet</span><span><b>C5</b> Service</span></div></div>
-          <div class="case-links"><a class="btn sm primary" href="Copie_de_E6_docs_Fahim.docx" target="_blank" rel="noopener">Fiche E6 ↓</a></div>
         </div>
       </article>
 
@@ -390,7 +389,7 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
             <div class="blk"><h4>Ce que j'en retiens</h4><p class="ctx">Beaucoup d'incidents reviennent parce que l'information circule mal entre le terrain et le support. Une bonne documentation du ticket vaut autant que la correction elle-même.</p></div>
             <div class="blk"><h4>Outils</h4><div class="stack"><span>GLPI</span><span>Prise en main à distance</span><span>Office 365</span><span>Exchange</span><span>Synology</span><span>Windows</span></div></div>
             <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C2</b> Incidents</span><span><b>C5</b> Service</span><span><b>C6</b> Dév. pro</span></div></div>
-            <div class="case-links"><a class="btn sm" href="BENEDDIF_Fahim_-_E5.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 ↓</a></div>
+            <div class="case-links"><a class="btn sm" href="documents/E5_Tableau_synthese_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 ↓</a></div>
           </div>
         </div>
       </article>
@@ -457,9 +456,10 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
     </div>
     <div class="docs">
       <a class="doc" href="CV2FAHIM.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><b>Curriculum vitae</b><span>Version à jour</span></a>
-      <a class="doc" href="BENEDDIF_Fahim_-_E5.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><b>Fiche E5</b><span>Tableau de synthèse des réalisations</span></a>
-      <a class="doc" href="Copie_de_E6_docs_Fahim.docx" target="_blank" rel="noopener"><span class="ext">DOCX</span><b>Fiche E6</b><span>Refonte infrastructure GSB</span></a>
+      <a class="doc" href="documents/E5_Tableau_synthese_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><b>Fiche E5</b><span>Tableau de synthèse des réalisations (1re et 2e année)</span></a>
+      <a class="doc" href="documents/E6_Fiche_RedOne_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><b>Fiche E6</b><span>Supervision, sécurité et ouverture du réseau, avec schéma</span></a>
       <a class="doc" href="https://github.com/Stooonks/docap" target="_blank" rel="noopener"><span class="ext">GITHUB</span><b>Doc RedOne.local</b><span>Inventaire du lab Proxmox</span></a>
+      <a class="doc" href="https://github.com/Stooonks/BTS_SIO_SISR_AP1_AP2" target="_blank" rel="noopener"><span class="ext">GITHUB</span><b>Dossier AP1 et AP2</b><span>Problématiques, procédures, configurations, scripts</span></a>
     </div>
   </section>
 
