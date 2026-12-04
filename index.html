@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="Fahim BENEDDIF · Technicien systèmes & réseaux">
-<meta property="og:description" content="BTS SIO SISR en alternance à Lyon. Projets : lab Proxmox RedOne.local, infrastructure GSB, support N1/N2.">
+<meta property="og:description" content="BTS SIO SISR en alternance à Lyon. Projets : supervision et sécurité de l'infrastructure RedOne, routeur Cisco et réseau Visiteurs, infrastructure GSB, support N1/N2.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1a2b'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='%23ff9147' text-anchor='middle'%3EFB%3C/text%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -233,10 +233,10 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
         <span class="avail rv"><span class="led"></span>En alternance chez PCCW Informatique · Lyon</span>
         <h1 class="rv d1">Fahim Beneddif</h1>
         <p class="pitch rv d2">Technicien <em>systèmes &amp; réseaux</em>. Je monte, documente et dépanne des infrastructures Windows et Linux.</p>
-        <p class="sub rv d2">BTS SIO option SISR à Nexa Lyon (2025–2027). Au quotidien : support N1/N2 multi-clients. En lab : Active Directory, virtualisation Proxmox, pare-feu et supervision.</p>
+        <p class="sub rv d2">BTS SIO option SISR à Nexa Lyon (2025–2027). Au quotidien : support N1/N2 multi-clients. En projet : Active Directory, supervision Zabbix et Grafana, SIEM Wazuh, sauvegardes Veeam et routeur Cisco sécurisé.</p>
         <div class="cta rv d3">
           <a class="btn primary" href="#projets">Voir mes projets ↓</a>
-          <a class="btn" href="CV2FAHIM.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+          <a class="btn" href="https://github.com/Stooonks/BTS_SIO_SISR_AP1_AP2" target="_blank" rel="noopener">Mon dossier technique GitHub ↗</a>
         </div>
       </div>
       <div class="topo rv d2" aria-label="Topologie animée de mon lab RedOne.local">
@@ -245,8 +245,8 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
       </div>
     </div>
     <div class="proof">
-      <div><b>2</b><span>infrastructures complètes montées et documentées</span></div>
-      <div><b>10 VM</b><span>dans mon lab Proxmox VE 9, plus un routeur Cisco</span></div>
+      <div><b>11 VM</b><span>dans l'infrastructure RedOne, plus un routeur Cisco physique</span></div>
+      <div><b>7</b><span>projets documentés, de la formation à l'entreprise</span></div>
       <div><b>N1 / N2</b><span>support client en entreprise depuis 08/2025</span></div>
       <div><b>3 j / sem.</b><span>sur le terrain, en alternance</span></div>
     </div>
@@ -261,77 +261,169 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
     </div>
 
     <div class="projects">
-      <!-- 1. RedOne -->
-      <article class="case wide" id="p-redone">
+      <!-- 1. RedOne AP1 -->
+      <article class="case wide" id="p-ap1">
         <div class="case-visual">
-          <span class="lbl">Architecture · relevé du 13/11/2026</span>
-          <div class="diagram" role="img" aria-label="Hyperviseur Proxmox VE hébergeant deux contrôleurs de domaine, un TrueNAS, une VM Debian de supervision et deux postes Windows 11 sur le VLAN 200, derrière une passerelle pfSense">
+          <span class="lbl">Architecture · relevé sur les machines le 03/12/2026</span>
+          <div class="diagram" role="img" aria-label="Pare-feu pfSense devant le VLAN 200 de RedOne, qui regroupe deux contrôleurs de domaine, GLPI, Zabbix, le serveur de supervision Grafana, Wazuh, le serveur de sauvegarde Veeam, un TrueNAS et deux postes Windows 10">
             <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace" style="min-width:600px">
-              <rect x="235" y="8" width="170" height="44" rx="8" fill="var(--ink)"/>
-              <text x="320" y="27" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bg)">pfSense · passerelle</text>
-              <text x="320" y="43" text-anchor="middle" font-size="10" fill="var(--bg)" opacity=".7">10.2.1.1 · DHCP VLAN 200</text>
-              <rect x="8" y="70" width="624" height="222" rx="14" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 5"/>
-              <text x="24" y="92" font-size="11" font-weight="600" fill="var(--accent)">Proxmox VE 9.0.3 · nœud pve · RAID5 LVM-thin 6 To</text>
-              <path d="M332 52 V200" stroke="var(--cable)" stroke-width="2"/>
-              <path d="M40 200 H600" stroke="var(--cable)" stroke-width="3"/>
-              <text x="600" y="194" text-anchor="end" font-size="10" fill="var(--cable)">VLAN 200 · 10.2.1.0/24</text>
-              <g stroke="var(--line)" stroke-width="2"><path d="M100 172 V200 M255 172 V200 M410 172 V200 M555 172 V200 M100 200 V226 M255 200 V226 M410 200 V226"/></g>
-              <path d="M170 140 H185" stroke="var(--ok)" stroke-width="2" stroke-dasharray="3 3"/>
+              <rect x="215" y="8" width="210" height="44" rx="8" fill="var(--ink)"/>
+              <text x="320" y="27" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bg)">pfSense · pare-feu</text>
+              <text x="320" y="43" text-anchor="middle" font-size="10" fill="var(--bg)" opacity=".7">passerelle 10.2.1.1 · DHCP</text>
+              <rect x="8" y="66" width="624" height="226" rx="14" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <text x="22" y="86" font-size="11" font-weight="600" fill="var(--accent)">VLAN 200 · 10.2.1.0/24 · RedOne.local</text>
+              <path d="M320 52 V192" stroke="var(--cable)" stroke-width="2"/>
+              <path d="M40 192 H600" stroke="var(--cable)" stroke-width="3"/>
+              <g stroke="var(--line)" stroke-width="2"><path d="M72 160 V192 M196 160 V192 M320 160 V192 M444 160 V192 M568 160 V192 M72 192 V214 M196 192 V214 M320 192 V214 M444 192 V214 M568 192 V214"/></g>
               <g font-size="11">
-                <rect x="30" y="108" width="140" height="64" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
-                <text x="44" y="128" font-weight="600" fill="var(--ink)">SRV-AD · DC1</text>
-                <text x="44" y="145" font-size="9.5" fill="var(--muted)">WS2022 · 5 rôles FSMO</text>
-                <text x="44" y="160" font-size="9.5" fill="var(--muted)">AD DS · DNS · DHCP</text>
-                <rect x="185" y="108" width="140" height="64" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
-                <text x="199" y="128" font-weight="600" fill="var(--ink)">SRV-AD2 · DC2</text>
-                <text x="199" y="145" font-size="9.5" fill="var(--muted)">WS2022 · catalogue</text>
-                <text x="199" y="160" font-size="9.5" fill="var(--ok)">réplication AD OK</text>
-                <rect x="340" y="108" width="140" height="64" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
-                <text x="354" y="128" font-weight="600" fill="var(--ink)">TrueNAS</text>
-                <text x="354" y="145" font-size="9.5" fill="var(--muted)">stockage réseau</text>
-                <rect x="490" y="108" width="132" height="64" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
-                <text x="503" y="128" font-weight="600" fill="var(--ink)">Debian 13</text>
-                <text x="503" y="145" font-size="9.5" fill="var(--muted)">Grafana · Prometheus</text>
-                <text x="503" y="160" font-size="9.5" fill="var(--muted)">Loki · ClamAV</text>
-                <rect x="30" y="226" width="140" height="48" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
-                <text x="44" y="246" font-weight="600" fill="var(--ink)">Poste-1</text>
-                <text x="44" y="262" font-size="9.5" fill="var(--muted)">Windows 11 25H2</text>
-                <rect x="185" y="226" width="140" height="48" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
-                <text x="199" y="246" font-weight="600" fill="var(--ink)">Poste-2</text>
-                <text x="199" y="262" font-size="9.5" fill="var(--muted)">Windows 11</text>
-                <rect x="340" y="226" width="140" height="48" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
-                <text x="354" y="246" font-weight="600" fill="var(--ink)">pfSense · VM 207</text>
-                <text x="354" y="262" font-size="9.5" fill="var(--warn)">rôle à préciser</text>
+                <rect x="16" y="100" width="112" height="60" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+                <text x="26" y="119" font-weight="600" fill="var(--ink)">SRV-AD · .10</text>
+                <text x="26" y="135" font-size="9" fill="var(--muted)">AD DS · DNS</text>
+                <text x="26" y="149" font-size="9" fill="var(--muted)">AC (certificats)</text>
+                <rect x="140" y="100" width="112" height="60" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+                <text x="150" y="119" font-weight="600" fill="var(--ink)">SRV-AD2 · .9</text>
+                <text x="150" y="135" font-size="9" fill="var(--muted)">2ᵉ contrôleur</text>
+                <text x="150" y="149" font-size="9" fill="var(--ok)">réplication OK</text>
+                <rect x="264" y="100" width="112" height="60" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="274" y="119" font-weight="600" fill="var(--ink)">GLPI · .50</text>
+                <text x="274" y="135" font-size="9" fill="var(--muted)">parc · tickets</text>
+                <text x="274" y="149" font-size="9" fill="var(--muted)">connexion LDAP</text>
+                <rect x="388" y="100" width="112" height="60" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="398" y="119" font-weight="600" fill="var(--ink)">Zabbix · .52</text>
+                <text x="398" y="135" font-size="9" fill="var(--muted)">12 équipements</text>
+                <text x="398" y="149" font-size="9" fill="var(--muted)">alertes</text>
+                <rect x="512" y="100" width="112" height="60" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="522" y="119" font-weight="600" fill="var(--ink)">Grafana · .3</text>
+                <text x="522" y="135" font-size="9" fill="var(--muted)">Prometheus · Loki</text>
+                <text x="522" y="149" font-size="9" fill="var(--muted)">ClamAV</text>
+                <rect x="16" y="214" width="112" height="60" rx="8" fill="var(--surface)" stroke="var(--crit)" stroke-width="1.5"/>
+                <text x="26" y="233" font-weight="600" fill="var(--ink)">Wazuh · .51</text>
+                <text x="26" y="249" font-size="9" fill="var(--muted)">SIEM · 9 agents</text>
+                <text x="26" y="263" font-size="9" fill="var(--crit)">blocage auto</text>
+                <rect x="140" y="214" width="112" height="60" rx="8" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
+                <text x="150" y="233" font-weight="600" fill="var(--ink)">Veeam · .53</text>
+                <text x="150" y="249" font-size="9" fill="var(--muted)">sauvegarde nuit</text>
+                <text x="150" y="263" font-size="9" fill="var(--muted)">1ʳᵉ copie</text>
+                <rect x="264" y="214" width="112" height="60" rx="8" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
+                <text x="274" y="233" font-weight="600" fill="var(--ink)">TrueNAS · .7</text>
+                <text x="274" y="249" font-size="9" fill="var(--muted)">copie chiffrée</text>
+                <text x="274" y="263" font-size="9" fill="var(--muted)">snapshots</text>
+                <rect x="388" y="214" width="112" height="60" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="398" y="233" font-weight="600" fill="var(--ink)">Poste-1 · .11</text>
+                <text x="398" y="249" font-size="9" fill="var(--muted)">Windows 10 Pro</text>
+                <text x="398" y="263" font-size="9" fill="var(--muted)">IP fixe</text>
+                <rect x="512" y="214" width="112" height="60" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="522" y="233" font-weight="600" fill="var(--ink)">Poste-2 · .15</text>
+                <text x="522" y="249" font-size="9" fill="var(--muted)">Windows 10 Pro</text>
+                <text x="522" y="263" font-size="9" fill="var(--muted)">DHCP</text>
               </g>
+              <path d="M128 244 H140 M252 244 H264" stroke="var(--ok)" stroke-width="2" stroke-dasharray="3 3"/>
             </svg>
           </div>
         </div>
         <div class="case-body">
           <div style="display:grid;gap:1.1rem;align-content:start">
-            <div class="case-top"><span class="kind">Projet perso · lab</span><span class="dot-sep">/</span><span class="when">novembre 2026</span></div>
-            <h3>RedOne.local : un SI d'entreprise complet virtualisé sous Proxmox</h3>
-            <p class="ctx">Reproduire l'infrastructure d'une PME de 13 services sur un seul hyperviseur, avec annuaire redondé, stockage, pare-feu et supervision, puis la documenter comme pour un client.</p>
+            <div class="case-top"><span class="kind">Atelier de professionnalisation 1 · E6 réalisation n°1</span><span class="dot-sep">/</span><span class="when">13/11 → 03/12/2026 · en équipe</span></div>
+            <h3>RedOne : superviser, sécuriser et sauvegarder l'infrastructure</h3>
+            <p class="ctx">RedOne est un laboratoire pharmaceutique (fictif) qui héberge des données de santé. Son infrastructure fonctionnait, mais personne ne la voyait : une panne se découvrait quand un utilisateur appelait. Objectif : la rendre surveillée, protégée, sauvegardée et conforme au RGPD.</p>
             <div class="blk"><h4>Ce que j'ai fait</h4>
               <ul class="did">
-                <li>Déployé 7 VM sur Proxmox VE avec bridges séparés (administration, WAN, LAN VLAN-aware).</li>
-                <li>Monté la forêt <span class="mono">RedOne.local</span> avec deux contrôleurs de domaine et vérifié la réplication AD.</li>
-                <li>Créé 13 unités d'organisation et 24 comptes utilisateurs par service.</li>
-                <li>Installé une pile de supervision sur Debian : Grafana, Prometheus, node exporter, Loki, Alloy et ClamAV.</li>
-                <li>Diagnostiqué et corrigé 4 erreurs réseau : masque /8 au lieu de /24, carte sur le mauvais bridge, DNS du DC mal pointé.</li>
+                <li>Contrôlé les accès : 2 contrôleurs de domaine, droits par groupes selon le modèle AGDLP, 13 GPO (mots de passe de 12 caractères, verrouillage à 15 min, clés BitLocker sauvegardées dans l'AD).</li>
+                <li>Relié GLPI à l'Active Directory (LDAP) : inventaire du parc, tickets envoyés automatiquement au bon service.</li>
+                <li>Supervisé 12 équipements avec Zabbix et réuni toutes les données dans Grafana, avec un bandeau des alertes en cours.</li>
+                <li>Déployé le SIEM Wazuh sur 9 machines, écrit 11 règles RedOne et activé le blocage automatique d'un attaquant (force brute SSH).</li>
+                <li>Mis en place la sauvegarde 3-2-1 : Veeam chaque nuit, copie chiffrée sur TrueNAS, snapshots que personne ne peut modifier depuis le réseau. Restauration testée en 2 min 24.</li>
+                <li>Fermé les portes : pare-feux en refus par défaut, HTTPS signé par l'autorité de certification de l'AD, antivirus testé avec EICAR.</li>
+                <li>Rédigé le plan de reprise d'activité (6 scénarios) et le registre RGPD (8 traitements, durées appliquées par réglage).</li>
               </ul>
             </div>
           </div>
           <div style="display:grid;gap:1.1rem;align-content:start">
-            <div class="figs"><div><b>2 DC</b><span>redondance annuaire</span></div><div><b>13 OU</b><span>24 comptes</span></div><div><b>6 To</b><span>RAID5 LVM-thin</span></div></div>
-            <div class="blk"><h4>Stack</h4><div class="stack"><span>Proxmox VE</span><span>Windows Server 2022</span><span>AD DS</span><span>DNS</span><span>pfSense</span><span>TrueNAS</span><span>Debian</span><span>Grafana</span><span>Prometheus</span><span>Loki</span></div></div>
-            <p class="next"><b>Prochaines étapes :</b> configurer l'étendue DHCP sur le DC, créer les GPO et groupes de sécurité, installer l'agent QEMU sur les VM restantes.</p>
-            <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C4</b> Projet</span><span><b>C5</b> Service</span></div></div>
-            <div class="case-links"><a class="btn sm primary" href="documents/E6_Fiche_RedOne_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener">Fiche E6 ↓</a><a class="btn sm primary" href="documents/E5_Tableau_synthese_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener">Fiche E5 ↓</a><a class="btn sm" href="https://github.com/Stooonks/BTS_SIO_SISR_AP1_AP2" target="_blank" rel="noopener">Dossier AP1 et AP2 ↗</a><a class="btn sm" href="https://github.com/Stooonks/docap" target="_blank" rel="noopener">Lire la documentation ↗</a></div>
+            <div class="figs"><div><b>12</b><span>équipements supervisés</span></div><div><b>9</b><span>agents Wazuh</span></div><div><b>2 min 24</b><span>pour restaurer un fichier</span></div></div>
+            <div class="blk"><h4>Ce qui en ressort</h4><p class="ctx">Le plan a servi pour de vrai : le serveur de sauvegarde ne redémarrait plus et son disque était chiffré. Grâce à la clé BitLocker sauvegardée dans l'AD, je l'ai déverrouillé et réparé. La panne était restée invisible plusieurs jours, d'où l'ajout du bandeau d'alertes dans Grafana.</p></div>
+            <div class="blk"><h4>Stack</h4><div class="stack"><span>Proxmox VE</span><span>Windows Server 2022</span><span>AD DS · AD CS</span><span>GPO</span><span>GLPI</span><span>Zabbix 7</span><span>Grafana</span><span>Prometheus</span><span>Loki</span><span>Wazuh</span><span>ClamAV</span><span>Veeam</span><span>TrueNAS</span><span>nftables</span><span>pfSense</span></div></div>
+            <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C2</b> Incidents</span><span><b>C4</b> Projet</span><span><b>C5</b> Service</span></div></div>
+            <div class="case-links"><a class="btn sm primary" href="documents/E6_AP1_Superviser_securiser_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener">Fiche E6 n°1 ↓</a><a class="btn sm" href="https://github.com/Stooonks/BTS_SIO_SISR_AP1_AP2/tree/main/AP1-Superviser-et-securiser" target="_blank" rel="noopener">Dossier AP1 ↗</a><a class="btn sm" href="https://github.com/Stooonks/BTS_SIO_SISR_AP1_AP2/blob/main/annexes/Procedure_PRA.md" target="_blank" rel="noopener">Plan de reprise ↗</a></div>
           </div>
         </div>
       </article>
 
-      <!-- 2. GSB -->
+      <!-- 2. RedOne AP2 -->
+      <article class="case wide" id="p-ap2">
+        <div class="case-visual">
+          <span class="lbl">Architecture · routeur Cisco C1111-4P R-REDONE</span>
+          <div class="diagram" role="img" aria-label="Le routeur Cisco R-REDONE relie le réseau de la salle à Internet et crée deux réseaux Visiteurs isolés. Ses journaux, sa supervision, son heure et sa sauvegarde passent par les outils de l'AP1">
+            <svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace" style="min-width:600px">
+              <rect x="20" y="14" width="250" height="110" rx="12" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <text x="32" y="34" font-size="10.5" font-weight="600" fill="var(--accent)">Réseau de la salle · 192.168.100.0/24</text>
+              <g font-size="11">
+                <rect x="34" y="48" width="104" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="44" y="68" font-weight="600" fill="var(--ink)">Poste admin</text>
+                <text x="44" y="84" font-size="9" fill="var(--muted)">.141 · seul</text>
+                <text x="44" y="97" font-size="9" fill="var(--muted)">autorisé en SSH</text>
+                <rect x="152" y="48" width="104" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="162" y="68" font-weight="600" fill="var(--ink)">Proxmox</text>
+                <text x="162" y="84" font-size="9" fill="var(--muted)">.2 · VM de</text>
+                <text x="162" y="97" font-size="9" fill="var(--muted)">l'AP1</text>
+              </g>
+              <path d="M145 124 V146 H230" stroke="var(--cable)" stroke-width="2" fill="none"/>
+              <rect x="230" y="128" width="180" height="56" rx="10" fill="var(--ink)"/>
+              <text x="320" y="151" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bg)">R-REDONE · .212</text>
+              <text x="320" y="168" text-anchor="middle" font-size="9.5" fill="var(--bg)" opacity=".75">SSH · ACL · anti-force brute</text>
+              <path d="M320 128 V100 H470" stroke="var(--line)" stroke-width="2" fill="none"/>
+              <rect x="470" y="78" width="150" height="44" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+              <text x="545" y="97" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Internet</text>
+              <text x="545" y="112" text-anchor="middle" font-size="9" fill="var(--muted)">NAT des visiteurs</text>
+              <path d="M244 184 V214 M396 184 V214" stroke="var(--warn)" stroke-width="2"/>
+              <g font-size="11">
+                <rect x="176" y="214" width="136" height="46" rx="8" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.5"/>
+                <text x="244" y="233" text-anchor="middle" font-weight="600" fill="var(--ink)">Visiteurs G0/0/1</text>
+                <text x="244" y="249" text-anchor="middle" font-size="9" fill="var(--muted)">10.2.3.0/24</text>
+                <rect x="328" y="214" width="136" height="46" rx="8" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.5"/>
+                <text x="396" y="233" text-anchor="middle" font-weight="600" fill="var(--ink)">VLAN 150</text>
+                <text x="396" y="249" text-anchor="middle" font-size="9" fill="var(--muted)">10.2.4.0/24</text>
+              </g>
+              <text x="320" y="206" text-anchor="middle" font-size="9" fill="var(--warn)">DHCP · NAT · ACL</text>
+              <rect x="478" y="140" width="152" height="120" rx="10" fill="var(--surface-2)" stroke="var(--ok)" stroke-width="1.5"/>
+              <text x="490" y="159" font-size="10" font-weight="600" fill="var(--ok)">Outils de l'AP1</text>
+              <g font-size="9" fill="var(--ink)">
+                <text x="490" y="178">Wazuh : 6 règles</text>
+                <text x="490" y="195">Zabbix : SNMPv3</text>
+                <text x="490" y="212">AD : heure (NTP)</text>
+                <text x="490" y="229">Loki : journal 1 an</text>
+                <text x="490" y="246">Veeam : config</text>
+              </g>
+              <path d="M410 156 H478" stroke="var(--ok)" stroke-width="2" stroke-dasharray="4 4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="case-body">
+          <div style="display:grid;gap:1.1rem;align-content:start">
+            <div class="case-top"><span class="kind">Atelier de professionnalisation 2 · E6 réalisation n°2</span><span class="dot-sep">/</span><span class="when">13/11 → 27/11/2026 · en équipe</span></div>
+            <h3>RedOne : ouvrir le réseau vers l'extérieur sans s'exposer</h3>
+            <p class="ctx">Sur un vrai routeur Cisco C1111-4P : à l'état des lieux, il n'avait aucun mot de passe, pas de SSH, aucun journal, et son horloge avait 18 minutes d'écart. Le cahier des charges demandait aussi un réseau Visiteurs limité au DNS, au DHCP et à Internet, et la loi impose de garder un an leurs données de connexion.</p>
+            <div class="blk"><h4>Ce que j'ai fait</h4>
+              <ul class="did">
+                <li>Sécurisé le routeur selon l'ANSSI : compte nominatif au mot de passe haché, SSH v2 seul, ACL limitée au poste d'administration, services inutiles coupés, bannière légale.</li>
+                <li>Bloqué la force brute : après 3 échecs en 1 minute, plus aucune connexion pendant 2 minutes. Testé, avec une alerte Wazuh en moins d'une seconde.</li>
+                <li>Raccordé le routeur aux outils de l'AP1 : journaux vers Wazuh et Loki, supervision Zabbix en SNMPv3, heure synchronisée sur l'AD.</li>
+                <li>Créé 5 prises Visiteurs (port G0/0/1 et VLAN 150) avec DHCP, NAT et une ACL qui interdit tout le réseau interne. Testé : Internet passe, le contrôleur de domaine est injoignable.</li>
+                <li>Journalisé chaque connexion des visiteurs et conservé ce journal un an (article L34-1 du CPCE), les autres journaux restant à 30 jours.</li>
+                <li>Automatisé la sauvegarde de la configuration en SSH par clé, avec une version datée à chaque changement et une restauration par <span class="mono">configure replace</span>.</li>
+              </ul>
+            </div>
+          </div>
+          <div style="display:grid;gap:1.1rem;align-content:start">
+            <div class="figs"><div><b>3 échecs</b><span>= routeur bloqué 2 min</span></div><div><b>5</b><span>prises Visiteurs isolées</span></div><div><b>1 an</b><span>de traçabilité légale</span></div></div>
+            <div class="blk"><h4>Ce qui en ressort</h4><p class="ctx">Un réseau invité n'authentifie pas les appareils : sa sécurité vient de l'isolement et de la traçabilité. Prochaines étapes : un VPN pour les visiteurs médicaux nomades, un portail captif pour le Wi-Fi et l'authentification RADIUS des administrateurs.</p></div>
+            <div class="blk"><h4>Stack</h4><div class="stack"><span>Cisco IOS-XE</span><span>SSH v2</span><span>ACL étendues</span><span>VLAN</span><span>DHCP</span><span>NAT/PAT</span><span>Syslog</span><span>SNMPv3</span><span>NTP</span><span>Wazuh</span><span>Zabbix</span><span>Grafana</span></div></div>
+            <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C4</b> Projet</span><span><b>C5</b> Service</span></div></div>
+            <div class="case-links"><a class="btn sm primary" href="documents/E6_AP2_Ouvrir_le_reseau_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener">Fiche E6 n°2 ↓</a><a class="btn sm" href="https://github.com/Stooonks/BTS_SIO_SISR_AP1_AP2/tree/main/AP2-Ouvrir-le-reseau" target="_blank" rel="noopener">Dossier AP2 ↗</a><a class="btn sm" href="https://github.com/Stooonks/BTS_SIO_SISR_AP1_AP2/blob/main/AP2-Ouvrir-le-reseau/running-config-final.txt" target="_blank" rel="noopener">Configuration finale ↗</a></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. GSB -->
       <article class="case" id="p-gsb">
         <div class="case-visual">
           <span class="lbl">Architecture · gsb.local</span>
@@ -354,7 +446,7 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
           </div>
         </div>
         <div class="case-body">
-          <div class="case-top"><span class="kind">Épreuve E6 · BTS SIO</span><span class="dot-sep">/</span><span class="when">01 → 08/06/2026</span></div>
+          <div class="case-top"><span class="kind">Projet en formation · BTS SIO</span><span class="dot-sep">/</span><span class="when">01 → 08/06/2026</span></div>
           <h3>Refonte du SI de l'entreprise GSB</h3>
           <p class="ctx">Concevoir et déployer seul, en une semaine, l'infrastructure d'un laboratoire pharmaceutique fictif.</p>
           <div class="blk"><h4>Ce que j'ai fait</h4>
@@ -369,7 +461,92 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
         </div>
       </article>
 
-      <!-- 4. Support -->
+      <!-- 4. Réseau Cisco -->
+      <article class="case" id="p-reseau">
+        <div class="case-visual">
+          <span class="lbl">Maquette · Packet Tracer</span>
+          <div class="diagram" role="img" aria-label="Trois routeurs reliés entre eux qui échangent leurs routes par OSPF, chacun avec un réseau local, et un routeur de bordure qui fait le NAT vers Internet">
+            <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+              <path d="M200 52 L90 130 M200 52 L310 130 M90 130 H310" stroke="var(--accent)" stroke-width="2" fill="none"/>
+              <path d="M200 52 V20" stroke="var(--cable)" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="212" y="16" font-size="9" fill="var(--cable)">NAT → Internet</text>
+              <g font-size="10.5">
+                <rect x="160" y="34" width="80" height="34" rx="8" fill="var(--ink)"/><text x="200" y="56" text-anchor="middle" font-weight="600" fill="var(--bg)">R1</text>
+                <rect x="50" y="113" width="80" height="34" rx="8" fill="var(--ink)"/><text x="90" y="135" text-anchor="middle" font-weight="600" fill="var(--bg)">R2</text>
+                <rect x="270" y="113" width="80" height="34" rx="8" fill="var(--ink)"/><text x="310" y="135" text-anchor="middle" font-weight="600" fill="var(--bg)">R3</text>
+              </g>
+              <text x="200" y="122" text-anchor="middle" font-size="9.5" fill="var(--accent)">OSPF aire 0 · liens /30</text>
+              <path d="M90 147 V190 M310 147 V190" stroke="var(--line)" stroke-width="2"/>
+              <g font-size="10">
+                <rect x="20" y="190" width="140" height="44" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="90" y="209" text-anchor="middle" font-weight="600" fill="var(--ink)">LAN A</text><text x="90" y="224" text-anchor="middle" font-size="9" fill="var(--muted)">/26</text>
+                <rect x="240" y="190" width="140" height="44" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="310" y="209" text-anchor="middle" font-weight="600" fill="var(--ink)">LAN B</text><text x="310" y="224" text-anchor="middle" font-size="9" fill="var(--muted)">/27</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="case-top"><span class="kind">Travaux pratiques · formation</span><span class="dot-sep">/</span><span class="when">02 → 04/2026</span></div>
+          <h3>Adressage et routage sur maquettes Cisco</h3>
+          <p class="ctx">Concevoir le plan d'adressage de plusieurs sites, puis les faire communiquer, d'abord à la main, ensuite avec des protocoles de routage dynamique.</p>
+          <div class="blk"><h4>Ce que j'ai fait</h4>
+            <ul class="did">
+              <li>Découpé des plages IPv4 en sous-réseaux de tailles adaptées (VLSM) et segmenté les réseaux.</li>
+              <li>Configuré le routage statique, puis dynamique : RIP, OSPF en point à point et en accès multiple.</li>
+              <li>Mis en place la translation d'adresses (NAT) pour la sortie vers Internet.</li>
+              <li>Testé chaque maquette sous Packet Tracer (ping, traceroute, tables de routage).</li>
+            </ul>
+          </div>
+          <div class="blk"><h4>Ce qui en ressort</h4><p class="ctx">Ces bases m'ont servi directement sur le vrai routeur de l'AP2 : NAT, ACL et sous-réseaux Visiteurs.</p></div>
+          <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C4</b> Projet</span><span><b>C5</b> Service</span></div></div>
+        </div>
+      </article>
+
+      <!-- 5. Linux, virtualisation, conteneurs -->
+      <article class="case" id="p-linux">
+        <div class="case-visual">
+          <span class="lbl">Environnements de test</span>
+          <div class="diagram" role="img" aria-label="Un hyperviseur héberge des machines virtuelles Linux et Windows, une pile XAMPP et des conteneurs Docker">
+            <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+              <rect x="20" y="196" width="360" height="38" rx="8" fill="var(--ink)"/>
+              <text x="200" y="219" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bg)">Hyperviseur · Hyper-V · VMware · VirtualBox</text>
+              <g font-size="10.5">
+                <rect x="20" y="20" width="110" height="160" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+                <text x="75" y="42" text-anchor="middle" font-weight="600" fill="var(--ink)">VM Debian</text>
+                <text x="32" y="68" font-size="9" fill="var(--muted)">$ ls · grep</text>
+                <text x="32" y="84" font-size="9" fill="var(--muted)">$ chmod · chown</text>
+                <text x="32" y="100" font-size="9" fill="var(--muted)">$ systemctl</text>
+                <text x="32" y="116" font-size="9" fill="var(--muted)">$ ./script.sh</text>
+                <rect x="145" y="20" width="110" height="160" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="200" y="42" text-anchor="middle" font-weight="600" fill="var(--ink)">VM Windows</text>
+                <text x="157" y="68" font-size="9" fill="var(--muted)">XAMPP</text>
+                <text x="157" y="84" font-size="9" fill="var(--muted)">Apache · MySQL</text>
+                <text x="157" y="100" font-size="9" fill="var(--muted)">PHP</text>
+                <rect x="270" y="20" width="110" height="160" rx="10" fill="var(--surface)" stroke="var(--cable)" stroke-width="1.5"/>
+                <text x="325" y="42" text-anchor="middle" font-weight="600" fill="var(--ink)">Docker</text>
+                <rect x="284" y="60" width="82" height="26" rx="5" fill="var(--accent-soft)"/><text x="325" y="77" text-anchor="middle" font-size="9" fill="var(--accent)">conteneur web</text>
+                <rect x="284" y="94" width="82" height="26" rx="5" fill="var(--accent-soft)"/><text x="325" y="111" text-anchor="middle" font-size="9" fill="var(--accent)">conteneur BDD</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="case-top"><span class="kind">Travaux pratiques · formation</span><span class="dot-sep">/</span><span class="when">10/2024 → 03/2026</span></div>
+          <h3>Linux, virtualisation et conteneurs</h3>
+          <p class="ctx">Savoir monter rapidement un environnement de test, l'administrer en ligne de commande et automatiser les tâches répétitives.</p>
+          <div class="blk"><h4>Ce que j'ai fait</h4>
+            <ul class="did">
+              <li>Administré des serveurs Linux en ligne de commande : fichiers, droits, utilisateurs, services, paquets.</li>
+              <li>Écrit des scripts shell pour automatiser des tâches d'administration.</li>
+              <li>Créé et configuré des machines virtuelles sous Hyper-V, VMware et VirtualBox.</li>
+              <li>Déployé des applications web avec XAMPP, puis dans des conteneurs Docker.</li>
+            </ul>
+          </div>
+          <div class="blk"><h4>Ce qui en ressort</h4><p class="ctx">Les scripts de l'infrastructure RedOne (Zabbix, Wazuh, pare-feux) sont la suite directe de ce travail : rien n'est fait à la main deux fois.</p></div>
+          <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C5</b> Service</span></div></div>
+        </div>
+      </article>
+
+      <!-- 6. Support -->
       <article class="case wide" id="p-support">
         <div class="case-body">
           <div style="display:grid;gap:1.1rem;align-content:start">
@@ -389,6 +566,32 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
             <div class="blk"><h4>Ce que j'en retiens</h4><p class="ctx">Beaucoup d'incidents reviennent parce que l'information circule mal entre le terrain et le support. Une bonne documentation du ticket vaut autant que la correction elle-même.</p></div>
             <div class="blk"><h4>Outils</h4><div class="stack"><span>GLPI</span><span>Prise en main à distance</span><span>Office 365</span><span>Exchange</span><span>Synology</span><span>Windows</span></div></div>
             <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C2</b> Incidents</span><span><b>C5</b> Service</span><span><b>C6</b> Dév. pro</span></div></div>
+            <div class="case-links"><a class="btn sm" href="documents/E5_Tableau_synthese_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 ↓</a></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Mises en service chez les clients -->
+      <article class="case wide" id="p-clients">
+        <div class="case-body">
+          <div style="display:grid;gap:1.1rem;align-content:start">
+            <div class="case-top"><span class="kind">Alternance · PCCW Informatique · 1re année</span><span class="dot-sep">/</span><span class="when">depuis 01/2026</span></div>
+            <h3>Mises en service et sécurisation chez les clients</h3>
+            <p class="ctx">Au-delà des tickets, PCCW installe et sécurise les postes, la messagerie et les accès distants de ses clients TPE et PME, dont des professionnels de santé.</p>
+            <div class="blk"><h4>Ce que j'ai fait</h4>
+              <ul class="did">
+                <li>Mis en place des accès VPN pour le travail à distance.</li>
+                <li>Déployé des antivirus et configuré des pare-feux.</li>
+                <li>Installé et configuré Office et les boîtes mail, administré la messagerie et des comptes Active Directory.</li>
+                <li>Configuré des passerelles entre logiciels métier (bureautiques, commerciaux, médicaux).</li>
+                <li>Installé des périphériques (lecteurs, imprimantes, scanners) et géré des sauvegardes.</li>
+              </ul>
+            </div>
+          </div>
+          <div style="display:grid;gap:1.1rem;align-content:start">
+            <div class="blk"><h4>Ce que j'en retiens</h4><p class="ctx">Chez un petit client, il n'y a pas de service informatique : chaque installation doit être simple à utiliser, sécurisée par défaut et expliquée à l'utilisateur. C'est ce qui évite le prochain appel.</p></div>
+            <div class="blk"><h4>Outils</h4><div class="stack"><span>VPN</span><span>Antivirus</span><span>Pare-feu</span><span>Microsoft 365</span><span>Exchange</span><span>Active Directory</span><span>Synology</span></div></div>
+            <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C2</b> Incidents</span><span><b>C5</b> Service</span></div></div>
             <div class="case-links"><a class="btn sm" href="documents/E5_Tableau_synthese_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 ↓</a></div>
           </div>
         </div>
@@ -455,10 +658,10 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
       <h2>À télécharger</h2>
     </div>
     <div class="docs">
-      <a class="doc" href="CV2FAHIM.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><b>Curriculum vitae</b><span>Version à jour</span></a>
       <a class="doc" href="documents/E5_Tableau_synthese_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><b>Fiche E5</b><span>Tableau de synthèse des réalisations (1re et 2e année)</span></a>
-      <a class="doc" href="documents/E6_Fiche_RedOne_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><b>Fiche E6</b><span>Supervision, sécurité et ouverture du réseau, avec schéma</span></a>
-      <a class="doc" href="https://github.com/Stooonks/docap" target="_blank" rel="noopener"><span class="ext">GITHUB</span><b>Doc RedOne.local</b><span>Inventaire du lab Proxmox</span></a>
+      <a class="doc" href="documents/E6_AP1_Superviser_securiser_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><b>Fiche E6 · réalisation n°1</b><span>AP1 : superviser, sécuriser et sauvegarder l'infrastructure RedOne</span></a>
+      <a class="doc" href="documents/E6_AP2_Ouvrir_le_reseau_BENEDDIF_Fahim.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><b>Fiche E6 · réalisation n°2</b><span>AP2 : ouvrir le réseau sans s'exposer (routeur Cisco, Visiteurs)</span></a>
+      <a class="doc" href="https://github.com/Stooonks/docap" target="_blank" rel="noopener"><span class="ext">GITHUB</span><b>Doc RedOne.local</b><span>Première documentation du lab Proxmox</span></a>
       <a class="doc" href="https://github.com/Stooonks/BTS_SIO_SISR_AP1_AP2" target="_blank" rel="noopener"><span class="ext">GITHUB</span><b>Dossier AP1 et AP2</b><span>Problématiques, procédures, configurations, scripts</span></a>
     </div>
   </section>
@@ -487,14 +690,17 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
 <script>
 (function(){
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  var PJ={redone:["RedOne","#p-redone"],gsb:["GSB · E6","#p-gsb"],sup:["Support N1/N2","#p-support"]};
+  var PJ={ap1:["AP1 RedOne","#p-ap1"],ap2:["AP2 RedOne","#p-ap2"],gsb:["GSB","#p-gsb"],net:["Routage","#p-reseau"],lin:["Linux","#p-linux"],sup:["Support N1/N2","#p-support"],cli:["Clients","#p-clients"]};
   var SKILLS=[
-    ["Windows Server & Active Directory","AD DS, DNS, DHCP, GPO, rôles FSMO, réplication, unités d'organisation",["redone","gsb"]],
-    ["Réseau","VLAN, adressage IP, bridges, Cisco, Packet Tracer, LDAP, SSH",["redone","gsb"]],
-    ["Virtualisation","Proxmox VE, Hyper-V, VMware, VirtualBox, Docker",["redone"]],
-    ["Sécurité","pfSense, pare-feu, ACL, ClamAV, sensibilisation NIS2 et RGPD",["redone"]],
-    ["Supervision & stockage","Grafana, Prometheus, Loki, TrueNAS, Synology, sauvegarde 3-2-1",["redone","sup"]],
-    ["Support & ITSM","GLPI, GLPI Agent, ticketing N1/N2, prise en main à distance, Office 365",["sup","gsb"]]
+    ["Windows Server & Active Directory","AD DS, DNS, GPO, modèle AGDLP, 2 contrôleurs de domaine, autorité de certification AD CS, BitLocker",["ap1","gsb","cli"]],
+    ["Réseau & routage","Cisco IOS-XE, VLAN, VLSM, routage statique, RIP, OSPF, NAT, DHCP, ACL, Packet Tracer",["ap2","net","gsb"]],
+    ["Sécurité","Wazuh (SIEM, réponse active), pare-feux nftables et pfSense, SSH durci, ClamAV, HTTPS, recommandations ANSSI",["ap1","ap2","cli"]],
+    ["Supervision","Zabbix 7 (agents, SNMPv3), Grafana, Prometheus, Loki, NTP, alertes",["ap1","ap2"]],
+    ["Sauvegarde & continuité","Veeam, règle 3-2-1, TrueNAS chiffré et snapshots, plan de reprise d'activité, sauvegarde de configuration",["ap1","ap2","cli"]],
+    ["Virtualisation & Linux","Proxmox VE, Hyper-V, VMware, VirtualBox, Docker, Debian, scripts shell",["ap1","lin"]],
+    ["Support & ITSM","GLPI relié à l'AD (LDAP), tickets N1/N2, prise en main à distance, Microsoft 365",["sup","ap1","gsb"]],
+    ["Conformité","RGPD (registre, durées de conservation, minimisation), article L34-1 du CPCE, NIS2",["ap1","ap2"]],
+    ["Gestion de projet","Travail en équipe, problématique, planification, documentation sur GitHub",["ap1","ap2","gsb"]]
   ];
   document.getElementById("skills").innerHTML=SKILLS.map(function(s){
     return '<div class="skill"><h3>'+esc(s[0])+'</h3><p class="tools">'+esc(s[1])+'</p><div class="seen">Prouvé dans '+s[2].map(function(k){return '<a href="'+PJ[k][1]+'">'+PJ[k][0]+'</a>'}).join("")+'</div></div>';
