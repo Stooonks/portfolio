@@ -457,6 +457,7 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
               <li>Déployé GLPI (via XAMPP) et l'agent GLPI sur les postes pour l'inventaire du parc.</li>
             </ul>
           </div>
+          <div class="blk"><h4>Ce qui en ressort</h4><p class="ctx">Déployer seul et en une semaine un domaine complet (AD, DNS, DHCP, VLANs, GPO, GLPI) : l'exercice qui m'a appris à tenir un planning et à livrer un SI fonctionnel de bout en bout.</p></div>
           <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C4</b> Projet</span><span><b>C5</b> Service</span></div></div>
         </div>
       </article>
@@ -496,7 +497,7 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
               <li>Testé chaque maquette sous Packet Tracer (ping, traceroute, tables de routage).</li>
             </ul>
           </div>
-          <div class="blk"><h4>Ce qui en ressort</h4><p class="ctx">Ces bases m'ont servi directement sur le vrai routeur de l'AP2 : NAT, ACL et sous-réseaux Visiteurs.</p></div>
+          <div class="blk"><h4>Ce qui en ressort</h4><p class="ctx">Concevoir un plan d'adressage sans gaspiller d'IP, puis vérifier le routage de bout en bout : les réflexes de base d'un technicien réseau.</p></div>
           <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C4</b> Projet</span><span><b>C5</b> Service</span></div></div>
         </div>
       </article>
@@ -508,14 +509,16 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
           <div class="diagram" role="img" aria-label="Un hyperviseur héberge des machines virtuelles Linux et Windows, une pile XAMPP et des conteneurs Docker">
             <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
               <rect x="20" y="196" width="360" height="38" rx="8" fill="var(--ink)"/>
-              <text x="200" y="219" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bg)">Hyperviseur · Hyper-V · VMware · VirtualBox</text>
+              <text x="200" y="219" text-anchor="middle" font-size="10" font-weight="600" fill="var(--bg)">Hyperviseur · Proxmox · Hyper-V · VMware · VirtualBox</text>
               <g font-size="10.5">
                 <rect x="20" y="20" width="110" height="160" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
                 <text x="75" y="42" text-anchor="middle" font-weight="600" fill="var(--ink)">VM Debian</text>
-                <text x="32" y="68" font-size="9" fill="var(--muted)">$ ls · grep</text>
-                <text x="32" y="84" font-size="9" fill="var(--muted)">$ chmod · chown</text>
-                <text x="32" y="100" font-size="9" fill="var(--muted)">$ systemctl</text>
-                <text x="32" y="116" font-size="9" fill="var(--muted)">$ ./script.sh</text>
+                <text x="32" y="62" font-size="8" fill="var(--muted)">for h in $HOSTS</text>
+                <text x="32" y="76" font-size="8" fill="var(--muted)">do</text>
+                <text x="32" y="90" font-size="8" fill="var(--muted)">  ssh $h \</text>
+                <text x="32" y="104" font-size="8" fill="var(--muted)">  "apt -y install</text>
+                <text x="32" y="118" font-size="8" fill="var(--muted)">   zabbix-agent2"</text>
+                <text x="32" y="132" font-size="8" fill="var(--muted)">done</text>
                 <rect x="145" y="20" width="110" height="160" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
                 <text x="200" y="42" text-anchor="middle" font-weight="600" fill="var(--ink)">VM Windows</text>
                 <text x="157" y="68" font-size="9" fill="var(--muted)">XAMPP</text>
@@ -532,16 +535,17 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
         <div class="case-body">
           <div class="case-top"><span class="kind">Travaux pratiques · formation</span><span class="dot-sep">/</span><span class="when">10/2024 → 03/2026</span></div>
           <h3>Linux, virtualisation et conteneurs</h3>
-          <p class="ctx">Savoir monter rapidement un environnement de test, l'administrer en ligne de commande et automatiser les tâches répétitives.</p>
+          <p class="ctx">Se constituer un lab personnel reproductible : monter des VM et des conteneurs à la demande, les administrer en ligne de commande et scripter tout ce qui est répétitif.</p>
           <div class="blk"><h4>Ce que j'ai fait</h4>
             <ul class="did">
-              <li>Administré des serveurs Linux en ligne de commande : fichiers, droits, utilisateurs, services, paquets.</li>
-              <li>Écrit des scripts shell pour automatiser des tâches d'administration.</li>
-              <li>Créé et configuré des machines virtuelles sous Hyper-V, VMware et VirtualBox.</li>
-              <li>Déployé des applications web avec XAMPP, puis dans des conteneurs Docker.</li>
+              <li>Administré des serveurs Debian en ligne de commande : paquets <span class="mono">apt</span>, services <span class="mono">systemd</span>, droits et comptes, accès SSH par clé plutôt que mot de passe.</li>
+              <li>Automatisé en Bash l'installation d'agents et les vérifications sur plusieurs hôtes via une boucle <span class="mono">ssh</span> ; scripts réutilisables, versionnés sur GitHub.</li>
+              <li>Monté un lab multi-VM et comparé les hyperviseurs (Proxmox type 1, Hyper-V, VMware, VirtualBox) selon l'usage.</li>
+              <li>Conteneurisé une appli web et sa base de données avec Docker (après une première version XAMPP) ; distingué VM et conteneur : isolation, ressources, portabilité.</li>
             </ul>
           </div>
-          <div class="blk"><h4>Ce qui en ressort</h4><p class="ctx">Les scripts de l'infrastructure RedOne (Zabbix, Wazuh, pare-feux) sont la suite directe de ce travail : rien n'est fait à la main deux fois.</p></div>
+          <div class="blk"><h4>Ce qui en ressort</h4><p class="ctx">Un socle d'automatisation que je réutilise partout : je ne configure plus un serveur à la main, je le provisionne.</p></div>
+          <div class="blk"><h4>Stack</h4><div class="stack"><span>Bash</span><span>systemd</span><span>SSH par clé</span><span>apt</span><span>Proxmox</span><span>Hyper-V</span><span>VMware</span><span>VirtualBox</span><span>Docker</span><span>XAMPP</span></div></div>
           <div class="blk"><h4>Compétences BTS</h4><div class="bts"><span><b>C1</b> Patrimoine</span><span><b>C5</b> Service</span></div></div>
         </div>
       </article>
