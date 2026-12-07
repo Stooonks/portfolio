@@ -324,9 +324,9 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
         </div>
         <div class="case-body">
           <div style="display:grid;gap:1.1rem;align-content:start">
-            <div class="case-top"><span class="kind">Atelier de professionnalisation 1 · E6 réalisation n°1</span><span class="dot-sep">/</span><span class="when">13/11 → 03/12/2026 · en équipe</span></div>
+            <div class="case-top"><span class="kind">Atelier de professionnalisation 1 · E6 réalisation n°1</span><span class="dot-sep">/</span><span class="when">13/11 → 03/12/2026 · seul</span></div>
             <h3>RedOne : superviser, sécuriser et sauvegarder l'infrastructure</h3>
-            <p class="ctx">RedOne est un laboratoire pharmaceutique (fictif) qui héberge des données de santé. Son infrastructure fonctionnait, mais personne ne la voyait : une panne se découvrait quand un utilisateur appelait. Objectif : la rendre surveillée, protégée, sauvegardée et conforme au RGPD.</p>
+            <p class="ctx">RedOne est une entreprise (fictive) qui héberge des données de santé. Son infrastructure fonctionnait, mais personne ne la voyait : une panne se découvrait quand un utilisateur appelait. Objectif : la rendre surveillée, protégée, sauvegardée et conforme au RGPD.</p>
             <div class="blk"><h4>Ce que j'ai fait</h4>
               <ul class="did">
                 <li>Contrôlé les accès : 2 contrôleurs de domaine, droits par groupes selon le modèle AGDLP, 13 GPO (mots de passe de 12 caractères, verrouillage à 15 min, clés BitLocker sauvegardées dans l'AD).</li>
@@ -400,7 +400,7 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
         </div>
         <div class="case-body">
           <div style="display:grid;gap:1.1rem;align-content:start">
-            <div class="case-top"><span class="kind">Atelier de professionnalisation 2 · E6 réalisation n°2</span><span class="dot-sep">/</span><span class="when">13/11 → 27/11/2026 · en équipe</span></div>
+            <div class="case-top"><span class="kind">Atelier de professionnalisation 2 · E6 réalisation n°2</span><span class="dot-sep">/</span><span class="when">13/11 → 27/11/2026 · seul</span></div>
             <h3>RedOne : ouvrir le réseau vers l'extérieur sans s'exposer</h3>
             <p class="ctx">Sur un vrai routeur Cisco C1111-4P : à l'état des lieux, il n'avait aucun mot de passe, pas de SSH, aucun journal, et son horloge avait 18 minutes d'écart. Le cahier des charges demandait aussi un réseau Visiteurs limité au DNS, au DHCP et à Internet, et la loi impose de garder un an leurs données de connexion.</p>
             <div class="blk"><h4>Ce que j'ai fait</h4>
@@ -449,7 +449,7 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
         <div class="case-body">
           <div class="case-top"><span class="kind">Projet en formation · BTS SIO</span><span class="dot-sep">/</span><span class="when">05/2026</span></div>
           <h3>Refonte du SI de l'entreprise GSB</h3>
-          <p class="ctx">Concevoir et déployer seul, en une semaine, l'infrastructure d'un laboratoire pharmaceutique fictif.</p>
+          <p class="ctx">Concevoir et déployer seul, en une semaine, l'infrastructure d'une entreprise fictive.</p>
           <div class="blk"><h4>Ce que j'ai fait</h4>
             <ul class="did">
               <li>Installé Windows Server 2025 et créé le domaine <span class="mono">gsb.local</span> (AD DS, DNS, DHCP).</li>
@@ -706,7 +706,7 @@ footer{font-family:var(--f-mono);font-size:.74rem;opacity:.55;padding-block:2.5r
     ["Virtualisation & Linux","Proxmox VE, Hyper-V, VMware, VirtualBox, Docker, Debian, scripts shell",["ap1","lin"]],
     ["Support & ITSM","GLPI relié à l'AD (LDAP), tickets N1/N2, prise en main à distance, Microsoft 365",["sup","ap1","gsb"]],
     ["Conformité","RGPD (registre, durées de conservation, minimisation), article L34-1 du CPCE, NIS2",["ap1","ap2"]],
-    ["Gestion de projet","Travail en équipe, problématique, planification, documentation sur GitHub",["ap1","ap2","gsb"]]
+    ["Gestion de projet","Autonomie, problématique, planification, documentation sur GitHub",["ap1","ap2","gsb"]]
   ];
   document.getElementById("skills").innerHTML=SKILLS.map(function(s){
     return '<div class="skill"><h3>'+esc(s[0])+'</h3><p class="tools">'+esc(s[1])+'</p><div class="seen">Prouvé dans '+s[2].map(function(k){return '<a href="'+PJ[k][1]+'">'+PJ[k][0]+'</a>'}).join("")+'</div></div>';
